@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMA Informatika Muda - LMS</title>
+    <style>
+        /* ============ CSS ============ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            min-height: 600px;
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #2d3748;
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .header h1 span {
+            color: #667eea;
+        }
+
+        .header p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .login-section {
+            max-width: 450px;
+            margin: 40px auto;
+            padding: 30px;
+            background: #f7fafc;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .login-section h2 {
+            text-align: center;
+            color: #2d3748;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #4a5568;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #fc5c7d 0%, #6a82fb 100%);
+        }
+
+        .btn-danger:hover {
+            box-shadow: 0 10px 20px rgba(252, 92, 125, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+
+        .btn-success:hover {
+            box-shadow: 0 10px 20px rgba(17, 153, 142, 0.4);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .btn-small {
+            width: auto;
+            padding: 8px 20px;
+            font-size: 13px;
+            display: inline-block;
+        }
+
+        .dashboard {
+            display: none;
+        }
+
+        .dashboard.active {
+            display: block;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding: 15px 20px;
+            background: #f7fafc;
+            border-radius: 12px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-info .role-badge {
+            background: #667eea;
+            color: white;
+            padding: 4px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .user-info .nis-badge {
+            background: #48bb78;
+            color: white;
+            padding: 4px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .kelas-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .kelas-tabs button {
+            padding: 10px 25px;
+            border: 2px solid #e2e8f0;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #4a5568;
+            transition: all 0.3s;
+        }
+
+        .kelas-tabs button:hover {
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .kelas-tabs button.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+        }
+
+        .content-area {
+            background: #f7fafc;
+            border-radius: 15px;
+            padding: 25px;
+            min-height: 300px;
+        }
+
+        .content-area h3 {
+            color: #2d3748;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid #667eea;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h4 {
+            color: #2d3748;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            color: #718096;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .card .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #e2e8f0;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .card .card-footer .badge {
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .badge-tugas {
+            background: #feb2b2;
+            color: #c53030;
+        }
+
+        .badge-quis {
+            background: #b2d4fe;
+            color: #2b6cb0;
+        }
+
+        .badge-submitted {
+            background: #c6f6d5;
+            color: #276749;
+        }
+
+        .badge-not-submitted {
+            background: #fbd38d;
+            color: #975a16;
+        }
+
+        .form-tambah {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-tambah .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-tambah .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-tambah .btn {
+            width: auto;
+            padding: 10px 30px;
+            margin-top: 5px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .mt-20 {
+            margin-top: 20px;
+        }
+
+        /* Modal untuk pengerjaan tugas */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal h2 {
+            color: #2d3748;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .modal .close-btn {
+            float: right;
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: #a0aec0;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .modal .close-btn:hover {
+            color: #e53e3e;
+        }
+
+        .file-upload-area {
+            border: 2px dashed #e2e8f0;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            background: #f7fafc;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .file-upload-area:hover {
+            border-color: #667eea;
+            background: #edf2f7;
+        }
+
+        .file-upload-area input[type="file"] {
+            display: none;
+        }
+
+        .file-upload-area .file-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .file-list {
+            margin: 15px 0;
+        }
+
+        .file-item {
+            background: #f7fafc;
+            padding: 10px 15px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .file-item .file-name {
+            font-size: 13px;
+            color: #2d3748;
+        }
+
+        .file-item .file-size {
+            font-size: 12px;
+            color: #a0aec0;
+        }
+
+        .file-item .remove-file {
+            color: #e53e3e;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .submission-status {
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .submission-status.submitted {
+            background: #c6f6d5;
+            color: #276749;
+        }
+
+        .submission-status.not-submitted {
+            background: #fbd38d;
+            color: #975a16;
+        }
+
+        /* CSS untuk menu Siswa */
+        .siswa-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .siswa-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 15px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .siswa-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+
+        .siswa-table tr:hover {
+            background: #f7fafc;
+        }
+
+        .siswa-table .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .siswa-table .actions button {
+            padding: 4px 12px;
+            font-size: 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-edit-siswa {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-edit-siswa:hover {
+            background: #5a67d8;
+        }
+
+        .btn-delete-siswa {
+            background: #fc5c7d;
+            color: white;
+        }
+
+        .btn-delete-siswa:hover {
+            background: #e53e3e;
+        }
+
+        .menu-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .menu-tabs button {
+            padding: 10px 25px;
+            border: 2px solid #e2e8f0;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #4a5568;
+            transition: all 0.3s;
+        }
+
+        .menu-tabs button:hover {
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .menu-tabs button.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+        }
+
+        .login-info {
+            font-size: 13px;
+            color: #718096;
+            padding: 10px;
+            background: #ebf8ff;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .login-info strong {
+            color: #2d3748;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .form-tambah .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .kelas-tabs button {
+                padding: 8px 15px;
+                font-size: 13px;
+            }
+
+            .top-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal {
+                padding: 20px;
+                margin: 10px;
+            }
+
+            .siswa-table {
+                font-size: 12px;
+            }
+
+            .siswa-table th,
+            .siswa-table td {
+                padding: 8px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="app">
+        <!-- Header -->
+        <div class="header">
+            <h1>📚 <span>SMA Informatika Muda</span> Kedungreja</h1>
+            <p>Sistem Manajemen Pembelajaran (LMS) - Tugas & Quis Online</p>
+        </div>
+
+        <!-- Login Section -->
+        <div id="loginSection" class="login-section">
+            <h2>🔐 Login</h2>
+            
+            <div class="login-info">
+                💡 <strong>Info Login:</strong><br>
+                • Admin: username <strong>admin</strong> | password <strong>admin123</strong><br>
+                • Guru: username <strong>guru</strong> | password <strong>guru123</strong><br>
+                • Siswa: gunakan <strong>NIS</strong> yang terdaftar (contoh: <strong>2024001</strong>)<br>
+                • Password siswa: <strong>siswa123</strong>
+            </div>
+
+            <div class="form-group">
+                <label for="username">Username / NIS</label>
+                <input type="text" id="username" placeholder="Masukkan username atau NIS" value="2024001">
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Masukkan password" value="siswa123">
+            </div>
+            <div class="form-group">
+                <label for="role">Role</label>
+                <select id="role">
+                    <option value="admin">Admin/Master</option>
+                    <option value="guru">Guru</option>
+                    <option value="siswa" selected>Siswa</option>
+                </select>
+            </div>
+            <button class="btn" onclick="login()">Login</button>
+            <p style="text-align: center; margin-top: 12px; font-size: 12px; color: #a0aec0;">
+                Default: admin/admin123 | guru/guru123 | siswa/siswa123
+            </p>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboard" class="dashboard">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <div class="user-info">
+                    <span id="displayName" style="font-weight: 600; color: #2d3748;">User</span>
+                    <span class="role-badge" id="displayRole">Siswa</span>
+                    <span class="nis-badge" id="displayNIS" style="display: none;">NIS: -</span>
+                </div>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button class="btn btn-small" onclick="showTambahForm()" id="btnTambah" style="display: none;">+ Tambah</button>
+                    <button class="btn btn-small btn-danger" onclick="logout()">Logout</button>
+                </div>
+            </div>
+
+            <!-- Menu Tabs -->
+            <div class="menu-tabs">
+                <button class="active" onclick="switchMenu('materi')">📚 Materi</button>
+                <button onclick="switchMenu('siswa')" id="menuSiswaBtn" style="display: none;">👨‍🎓 Siswa</button>
+            </div>
+
+            <!-- Menu Materi -->
+            <div id="menuMateri">
+                <!-- Kelas Tabs -->
+                <div class="kelas-tabs">
+                    <button class="active" data-kelas="all" onclick="filterKelas('all')">Semua Kelas</button>
+                    <button data-kelas="X" onclick="filterKelas('X')">Kelas X</button>
+                    <button data-kelas="XI" onclick="filterKelas('XI')">Kelas XI</button>
+                    <button data-kelas="XII" onclick="filterKelas('XII')">Kelas XII</button>
+                </div>
+
+                <!-- Form Tambah -->
+                <div id="formTambah" class="form-tambah hidden">
+                    <h4 style="margin-bottom: 15px; color: #2d3748;">➕ Tambah Baru</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Judul</label>
+                            <input type="text" id="inputJudul" placeholder="Masukkan judul">
+                        </div>
+                        <div class="form-group">
+                            <label>Jenis</label>
+                            <select id="inputJenis">
+                                <option value="tugas">Tugas</option>
+                                <option value="quis">Quis</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Kelas</label>
+                            <select id="inputKelas">
+                                <option value="X">Kelas X</option>
+                                <option value="XI">Kelas XI</option>
+                                <option value="XII">Kelas XII</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Tanggal Deadline</label>
+                            <input type="date" id="inputDeadline">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Deskripsi</label>
+                        <textarea id="inputDeskripsi" placeholder="Deskripsi singkat"></textarea>
+                    </div>
+                    <button class="btn btn-success btn-small" onclick="tambahItem()">Simpan</button>
+                    <button class="btn btn-small" style="background: #e2e8f0; color: #4a5568; width: auto; margin-left: 10px;" onclick="document.getElementById('formTambah').classList.add('hidden')">Batal</button>
+                </div>
+
+                <!-- Content Area -->
+                <div class="content-area" id="contentArea">
+                    <div id="contentHeader">
+                        <h3>📋 Semua Materi</h3>
+                    </div>
+                    <div id="cardContainer" class="card-grid">
+                        <!-- Card akan di-render oleh JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Siswa -->
+            <div id="menuSiswa" style="display: none;">
+                <div class="content-area">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+                        <h3>👨‍🎓 Daftar Siswa</h3>
+                        <button class="btn btn-small btn-success" onclick="showFormSiswa()">+ Tambah Siswa</button>
+                    </div>
+
+                    <!-- Form Tambah/Edit Siswa -->
+                    <div id="formSiswa" class="form-tambah hidden">
+                        <h4 id="formSiswaTitle" style="margin-bottom: 15px; color: #2d3748;">➕ Tambah Siswa</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>NIS</label>
+                                <input type="text" id="inputNIS" placeholder="Masukkan NIS">
+                            </div>
+                            <div class="form-group">
+                                <label>Nama Lengkap</label>
+                                <input type="text" id="inputNamaSiswa" placeholder="Masukkan nama lengkap">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Kelas</label>
+                                <select id="inputKelasSiswa">
+                                    <option value="X">Kelas X</option>
+                                    <option value="XI">Kelas XI</option>
+                                    <option value="XII">Kelas XII</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Jenis Kelamin</label>
+                                <select id="inputJK">
+                                    <option value="L">Laki-laki</option>
+                                    <option value="P">Perempuan</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Alamat</label>
+                            <textarea id="inputAlamat" placeholder="Masukkan alamat" rows="2"></textarea>
+                        </div>
+                        <button class="btn btn-success btn-small" onclick="simpanSiswa()">Simpan</button>
+                        <button class="btn btn-small" style="background: #e2e8f0; color: #4a5568; width: auto; margin-left: 10px;" onclick="document.getElementById('formSiswa').classList.add('hidden')">Batal</button>
+                        <input type="hidden" id="editSiswaId" value="">
+                    </div>
+
+                    <!-- Tabel Siswa -->
+                    <div style="overflow-x: auto;">
+                        <table class="siswa-table" id="siswaTable">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>NIS</th>
+                                    <th>Nama</th>
+                                    <th>Kelas</th>
+                                    <th>JK</th>
+                                    <th>Alamat</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="siswaTableBody">
+                                <!-- Data siswa di-render oleh JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal untuk mengerjakan tugas -->
+    <div class="modal-overlay" id="modalKerjakan">
+        <div class="modal">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <h2 id="modalTitle">📝 Kerjakan Tugas</h2>
+            
+            <div id="modalInfo" style="margin-bottom: 20px; padding: 15px; background: #f7fafc; border-radius: 10px;">
+                <p><strong>Kelas:</strong> <span id="modalKelas">X</span></p>
+                <p><strong>Deadline:</strong> <span id="modalDeadline">2026-09-15</span></p>
+                <p><strong>Deskripsi:</strong> <span id="modalDeskripsi">Deskripsi tugas</span></p>
+            </div>
+
+            <div id="submissionStatus" class="submission-status not-submitted">
+                ⏳ Belum dikerjakan
+            </div>
+
+            <!-- Form Pengerjaan Online (Teks) -->
+            <div class="form-group">
+                <label for="jawabanText">📝 Jawaban (Teks)</label>
+                <textarea id="jawabanText" placeholder="Tulis jawaban kamu di sini..." rows="6"></textarea>
+            </div>
+
+            <!-- Upload File -->
+            <div class="form-group">
+                <label>📎 Upload File (Opsional)</label>
+                <div class="file-upload-area" onclick="document.getElementById('fileInput').click()">
+                    <div class="file-icon">📁</div>
+                    <p style="color: #718096;">Klik untuk upload file</p>
+                    <p style="font-size: 12px; color: #a0aec0;">Maksimal 5MB (PDF, DOC, DOCX, JPG, PNG)</p>
+                    <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" onchange="handleFileUpload(event)">
+                </div>
+                <div id="fileList" class="file-list"></div>
+            </div>
+
+            <button class="btn btn-success" onclick="submitTugas()" style="margin-top: 10px;">
+                ✅ Kumpulkan Tugas
+            </button>
+            <button class="btn btn-small" style="background: #e2e8f0; color: #4a5568; width: auto; margin-top: 10px;" onclick="closeModal()">
+                Batal
+            </button>
+
+            <div id="modalItemId" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        // ======================== DATA ========================
+        let dataLMS = [
+            { 
+                id: 1, 
+                judul: 'Tugas HTML Dasar', 
+                jenis: 'tugas', 
+                kelas: 'X', 
+                deadline: '2026-09-15', 
+                deskripsi: 'Buat halaman HTML sederhana dengan tag dasar (html, head, title, body, h1, p, a, img). Sertakan juga CSS inline minimal.' 
+            },
+            { 
+                id: 2, 
+                judul: 'Quis CSS', 
+                jenis: 'quis', 
+                kelas: 'X', 
+                deadline: '2026-09-20', 
+                deskripsi: 'Jawab 10 soal pilihan ganda tentang CSS. Tulis jawaban dalam format: 1.A, 2.B, dst.' 
+            },
+            { 
+                id: 3, 
+                judul: 'Tugas JavaScript', 
+                jenis: 'tugas', 
+                kelas: 'XI', 
+                deadline: '2026-09-18', 
+                deskripsi: 'Buat fungsi JavaScript untuk menghitung luas segitiga dan persegi panjang. Kirimkan file .js atau tulis kodenya.' 
+            },
+            { 
+                id: 4, 
+                judul: 'Quis Algoritma', 
+                jenis: 'quis', 
+                kelas: 'XI', 
+                deadline: '2026-09-22', 
+                deskripsi: '5 soal tentang logika algoritma (pseudocode dan flowchart). Tulis jawaban dengan jelas.' 
+            },
+            { 
+                id: 5, 
+                judul: 'Tugas Database', 
+                jenis: 'tugas', 
+                kelas: 'XII', 
+                deadline: '2026-09-25', 
+                deskripsi: 'Buat ERD untuk sistem perpustakaan sekolah. Minimal 5 entitas. Upload file gambar atau PDF.' 
+            },
+            { 
+                id: 6, 
+                judul: 'Quis Pemrograman', 
+                jenis: 'quis', 
+                kelas: 'XII', 
+                deadline: '2026-09-28', 
+                deskripsi: 'Soal tentang OOP (Class, Object, Inheritance) dan struktur data (Array, Object). Tulis jawaban di kolom teks.' 
+            },
+        ];
+
+        // Data siswa
+        let dataSiswa = [
+            { id: 1, nis: '2024001', nama: 'Budi Santoso', kelas: 'X', jk: 'L', alamat: 'Jl. Merdeka No. 10, Kedungreja' },
+            { id: 2, nis: '2024002', nama: 'Siti Rahayu', kelas: 'X', jk: 'P', alamat: 'Jl. Pahlawan No. 5, Kedungreja' },
+            { id: 3, nis: '2024101', nama: 'Andi Wijaya', kelas: 'XI', jk: 'L', alamat: 'Jl. Diponegoro No. 8, Kedungreja' },
+            { id: 4, nis: '2024102', nama: 'Dewi Lestari', kelas: 'XI', jk: 'P', alamat: 'Jl. Sudirman No. 12, Kedungreja' },
+            { id: 5, nis: '2024201', nama: 'Rina Anggraini', kelas: 'XII', jk: 'P', alamat: 'Jl. Kartini No. 3, Kedungreja' },
+            { id: 6, nis: '2024202', nama: 'Ahmad Fauzi', kelas: 'XII', jk: 'L', alamat: 'Jl. Ahmad Yani No. 7, Kedungreja' },
+        ];
+
+        // Data pengumpulan tugas (simulasi)
+        let submissions = [];
+
+        let currentUser = null;
+        let currentKelasFilter = 'all';
+        let nextId = 7;
+        let nextSiswaId = 7;
+        let currentItemId = null;
+        let uploadedFiles = [];
+        let currentMenu = 'materi';
+
+        // ======================== FUNGSI LOGIN ========================
+        function login() {
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const role = document.getElementById('role').value;
+
+            const validasi = {
+                admin: { user: 'admin', pass: 'admin123' },
+                guru: { user: 'guru', pass: 'guru123' }
+            };
+
+            // Cek login untuk Admin dan Guru
+            if (role === 'admin' || role === 'guru') {
+                if (username === validasi[role].user && password === validasi[role].pass) {
+                    currentUser = { username, role, nis: null, nama: username };
+                    loginSuccess();
+                    return;
+                } else {
+                    alert('❌ Login gagal! Periksa username, password, dan role.');
+                    return;
+                }
+            }
+
+            // Login untuk Siswa menggunakan NIS
+            if (role === 'siswa') {
+                // Cari siswa berdasarkan NIS
+                const siswa = dataSiswa.find(s => s.nis === username);
+                
+                if (siswa) {
+                    // Password untuk siswa selalu "siswa123" (bisa disesuaikan)
+                    if (password === 'siswa123') {
+                        currentUser = { 
+                            username: siswa.nama, 
+                            role: 'siswa', 
+                            nis: siswa.nis, 
+                            nama: siswa.nama,
+                            kelas: siswa.kelas
+                        };
+                        loginSuccess();
+                        return;
+                    } else {
+                        alert('❌ Password salah! Gunakan password: siswa123');
+                        return;
+                    }
+                } else {
+                    alert('❌ NIS tidak ditemukan! Pastikan NIS terdaftar di data siswa.');
+                    return;
+                }
+            }
+
+            alert('❌ Login gagal!');
+        }
+
+        function loginSuccess() {
+            document.getElementById('loginSection').style.display = 'none';
+            document.getElementById('dashboard').classList.add('active');
+            
+            // Tampilkan nama user
+            let displayName = currentUser.nama || currentUser.username;
+            document.getElementById('displayName').textContent = displayName;
+            
+            // Tampilkan role
+            const roleLabel = currentUser.role.charAt(0).toUpperCase() + currentUser.role.slice(1);
+            document.getElementById('displayRole').textContent = roleLabel;
+
+            // Tampilkan NIS jika siswa
+            if (currentUser.role === 'siswa' && currentUser.nis) {
+                document.getElementById('displayNIS').style.display = 'inline-block';
+                document.getElementById('displayNIS').textContent = `NIS: ${currentUser.nis} | Kelas: ${currentUser.kelas}`;
+            } else {
+                document.getElementById('displayNIS').style.display = 'none';
+            }
+
+            // Tampilkan tombol tambah untuk admin/guru
+            if (currentUser.role === 'admin' || currentUser.role === 'guru') {
+                document.getElementById('btnTambah').style.display = 'inline-block';
+                document.getElementById('menuSiswaBtn').style.display = 'inline-block';
+            } else {
+                document.getElementById('btnTambah').style.display = 'none';
+                document.getElementById('menuSiswaBtn').style.display = 'none';
+            }
+
+            renderCards();
+            renderSiswa();
+        }
+
+        // ======================== FUNGSI LOGOUT ========================
+        function logout() {
+            currentUser = null;
+            document.getElementById('loginSection').style.display = 'block';
+            document.getElementById('dashboard').classList.remove('active');
+            document.getElementById('username').value = '2024001';
+            document.getElementById('password').value = 'siswa123';
+            document.getElementById('role').value = 'siswa';
+        }
+
+        // ======================== FUNGSI SWITCH MENU ========================
+        function switchMenu(menu) {
+            currentMenu = menu;
+            document.querySelectorAll('.menu-tabs button').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.includes(menu === 'materi' ? 'Materi' : 'Siswa')) {
+                    btn.classList.add('active');
+                }
+            });
+
+            if (menu === 'materi') {
+                document.getElementById('menuMateri').style.display = 'block';
+                document.getElementById('menuSiswa').style.display = 'none';
+            } else {
+                document.getElementById('menuMateri').style.display = 'none';
+                document.getElementById('menuSiswa').style.display = 'block';
+                renderSiswa();
+            }
+        }
+
+        // ======================== FUNGSI FILTER KELAS ========================
+        function filterKelas(kelas) {
+            currentKelasFilter = kelas;
+            document.querySelectorAll('.kelas-tabs button').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.kelas === kelas) btn.classList.add('active');
+            });
+            const label = kelas === 'all' ? 'Semua Kelas' : `Kelas ${kelas}`;
+            document.querySelector('#contentHeader h3').textContent = `📋 ${label}`;
+            renderCards();
+        }
+
+        // ======================== FUNGSI RENDER CARD ========================
+        function renderCards() {
+            const container = document.getElementById('cardContainer');
+            let filtered = [...dataLMS];
+
+            // Filter berdasarkan kelas yang dipilih
+            if (currentKelasFilter !== 'all') {
+                filtered = filtered.filter(item => item.kelas === currentKelasFilter);
+            }
+
+            // Untuk siswa, hanya tampilkan tugas sesuai kelasnya
+            if (currentUser && currentUser.role === 'siswa' && currentUser.kelas) {
+                filtered = filtered.filter(item => item.kelas === currentUser.kelas);
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: #a0aec0;">
+                        <p style="font-size: 18px;">📭 Belum ada materi untuk kelas ini.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            filtered.forEach(item => {
+                const jenisLabel = item.jenis === 'tugas' ? 'Tugas' : 'Quis';
+                const badgeClass = item.jenis === 'tugas' ? 'badge-tugas' : 'badge-quis';
+                const icon = item.jenis === 'tugas' ? '📝' : '📊';
+
+                // Cek status pengumpulan (untuk siswa)
+                let statusHtml = '';
+                if (currentUser && currentUser.role === 'siswa') {
+                    const submitted = submissions.find(s => s.itemId === item.id && s.siswa === currentUser.nis);
+                    if (submitted) {
+                        statusHtml = `<span class="badge badge-submitted">✅ Sudah dikumpulkan</span>`;
+                    } else {
+                        statusHtml = `<span class="badge badge-not-submitted">⏳ Belum dikerjakan</span>`;
+                    }
+                }
+
+                html += `
+                    <div class="card">
+                        <h4>${icon} ${item.judul}</h4>
+                        <p>${item.deskripsi.substring(0, 80)}${item.deskripsi.length > 80 ? '...' : ''}</p>
+                        <p style="font-size: 12px; color: #a0aec0;">
+                            Kelas: ${item.kelas} | Deadline: ${item.deadline}
+                        </p>
+                        <div class="card-footer">
+                            <span class="badge ${badgeClass}">${jenisLabel}</span>
+                            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                                ${statusHtml}
+                                ${currentUser && currentUser.role === 'siswa' ? 
+                                    `<button class="btn btn-small btn-success" style="padding:4px 12px; font-size:11px;" onclick="bukaModalKerjakan(${item.id})">✏️ Kerjakan</button>` 
+                                    : '' 
+                                }
+                                ${(currentUser && (currentUser.role === 'admin' || currentUser.role === 'guru')) ? 
+                                    `<button class="btn btn-small btn-danger" style="padding:4px 12px; font-size:11px;" onclick="hapusItem(${item.id})">🗑️</button>
+                                     <button class="btn btn-small" style="padding:4px 12px; font-size:11px; background:#667eea; color:white;" onclick="lihatSubmissions(${item.id})">📊 Lihat</button>` 
+                                    : '' 
+                                }
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // ======================== FUNGSI TAMBAH ========================
+        function showTambahForm() {
+            const form = document.getElementById('formTambah');
+            form.classList.toggle('hidden');
+            if (!form.classList.contains('hidden')) {
+                const now = new Date();
+                now.setDate(now.getDate() + 7);
+                document.getElementById('inputDeadline').value = now.toISOString().split('T')[0];
+            }
+        }
+
+        function tambahItem() {
+            const judul = document.getElementById('inputJudul').value.trim();
+            const jenis = document.getElementById('inputJenis').value;
+            const kelas = document.getElementById('inputKelas').value;
+            const deadline = document.getElementById('inputDeadline').value;
+            const deskripsi = document.getElementById('inputDeskripsi').value.trim();
+
+            if (!judul) {
+                alert('Judul harus diisi!');
+                return;
+            }
+            if (!deadline) {
+                alert('Deadline harus diisi!');
+                return;
+            }
+
+            dataLMS.push({
+                id: nextId++,
+                judul,
+                jenis,
+                kelas,
+                deadline,
+                deskripsi: deskripsi || 'Tidak ada deskripsi.'
+            });
+
+            document.getElementById('inputJudul').value = '';
+            document.getElementById('inputDeskripsi').value = '';
+            document.getElementById('formTambah').classList.add('hidden');
+
+            renderCards();
+            alert('✅ Berhasil ditambahkan!');
+        }
+
+        // ======================== FUNGSI HAPUS ========================
+        function hapusItem(id) {
+            if (confirm('Yakin ingin menghapus item ini?')) {
+                dataLMS = dataLMS.filter(item => item.id !== id);
+                submissions = submissions.filter(s => s.itemId !== id);
+                renderCards();
+                alert('🗑️ Item berhasil dihapus.');
+            }
+        }
+
+        // ======================== FUNGSI SISWA ========================
+        function renderSiswa() {
+            const tbody = document.getElementById('siswaTableBody');
+            if (dataSiswa.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 30px; color: #a0aec0;">
+                            📭 Belum ada data siswa.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            let html = '';
+            dataSiswa.forEach((siswa, index) => {
+                html += `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td><strong>${siswa.nis}</strong></td>
+                        <td><strong>${siswa.nama}</strong></td>
+                        <td>${siswa.kelas}</td>
+                        <td>${siswa.jk === 'L' ? 'Laki-laki' : 'Perempuan'}</td>
+                        <td>${siswa.alamat || '-'}</td>
+                        <td>
+                            <div class="actions">
+                                <button class="btn-edit-siswa" onclick="editSiswa(${siswa.id})">✏️ Edit</button>
+                                <button class="btn-delete-siswa" onclick="hapusSiswa(${siswa.id})">🗑️</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+            tbody.innerHTML = html;
+        }
+
+        function showFormSiswa() {
+            const form = document.getElementById('formSiswa');
+            form.classList.remove('hidden');
+            document.getElementById('formSiswaTitle').textContent = '➕ Tambah Siswa';
+            document.getElementById('inputNIS').value = '';
+            document.getElementById('inputNamaSiswa').value = '';
+            document.getElementById('inputKelasSiswa').value = 'X';
+            document.getElementById('inputJK').value = 'L';
+            document.getElementById('inputAlamat').value = '';
+            document.getElementById('editSiswaId').value = '';
+        }
+
+        function simpanSiswa() {
+            const nis = document.getElementById('inputNIS').value.trim();
+            const nama = document.getElementById('inputNamaSiswa').value.trim();
+            const kelas = document.getElementById('inputKelasSiswa').value;
+            const jk = document.getElementById('inputJK').value;
+            const alamat = document.getElementById('inputAlamat').value.trim();
+            const editId = document.getElementById('editSiswaId').value;
+
+            if (!nis) {
+                alert('NIS harus diisi!');
+                return;
+            }
+            if (!nama) {
+                alert('Nama harus diisi!');
+                return;
+            }
+
+            // Cek duplikat NIS
+            const existing = dataSiswa.find(s => s.nis === nis && s.id != editId);
+            if (existing) {
+                alert('NIS sudah digunakan!');
+                return;
+            }
+
+            if (editId) {
+                // Edit
+                const index = dataSiswa.findIndex(s => s.id == editId);
+                if (index !== -1) {
+                    dataSiswa[index] = { 
+                        id: parseInt(editId), 
+                        nis, 
+                        nama, 
+                        kelas, 
+                        jk, 
+                        alamat: alamat || '-' 
+                    };
+                    alert('✅ Data siswa berhasil diperbarui!');
+                }
+            } else {
+                // Tambah
+                dataSiswa.push({
+                    id: nextSiswaId++,
+                    nis,
+                    nama,
+                    kelas,
+                    jk,
+                    alamat: alamat || '-'
+                });
+                alert('✅ Siswa berhasil ditambahkan!');
+            }
+
+            document.getElementById('formSiswa').classList.add('hidden');
+            renderSiswa();
+        }
+
+        function editSiswa(id) {
+            const siswa = dataSiswa.find(s => s.id === id);
+            if (!siswa) return;
+
+            document.getElementById('formSiswa').classList.remove('hidden');
+            document.getElementById('formSiswaTitle').textContent = '✏️ Edit Siswa';
+            document.getElementById('inputNIS').value = siswa.nis;
+            document.getElementById('inputNamaSiswa').value = siswa.nama;
+            document.getElementById('inputKelasSiswa').value = siswa.kelas;
+            document.getElementById('inputJK').value = siswa.jk;
+            document.getElementById('inputAlamat').value = siswa.alamat || '';
+            document.getElementById('editSiswaId').value = siswa.id;
+        }
+
+        function hapusSiswa(id) {
+            if (confirm('Yakin ingin menghapus data siswa ini?')) {
+                dataSiswa = dataSiswa.filter(s => s.id !== id);
+                renderSiswa();
+                alert('🗑️ Data siswa berhasil dihapus.');
+            }
+        }
+
+        // ======================== FUNGSI MODAL KERJAKAN ========================
+        function bukaModalKerjakan(itemId) {
+            currentItemId = itemId;
+            const item = dataLMS.find(d => d.id === itemId);
+            if (!item) return;
+
+            document.getElementById('modalTitle').textContent = `📝 ${item.jenis === 'tugas' ? 'Tugas' : 'Quis'}: ${item.judul}`;
+            document.getElementById('modalKelas').textContent = item.kelas;
+            document.getElementById('modalDeadline').textContent = item.deadline;
+            document.getElementById('modalDeskripsi').textContent = item.deskripsi;
+            document.getElementById('modalItemId').textContent = itemId;
+
+            // Reset form
+            document.getElementById('jawabanText').value = '';
+            uploadedFiles = [];
+            document.getElementById('fileList').innerHTML = '';
+
+            // Cek apakah sudah pernah submit
+            const existing = submissions.find(s => s.itemId === itemId && s.siswa === currentUser.nis);
+            const statusDiv = document.getElementById('submissionStatus');
+            if (existing) {
+                statusDiv.className = 'submission-status submitted';
+                statusDiv.innerHTML = '✅ Sudah dikumpulkan pada: ' + existing.timestamp;
+                document.getElementById('jawabanText').value = existing.jawaban || '';
+                if (existing.file) {
+                    uploadedFiles.push({ name: existing.file, size: '1 KB' });
+                    renderFileList();
+                }
+            } else {
+                statusDiv.className = 'submission-status not-submitted';
+                statusDiv.innerHTML = '⏳ Belum dikerjakan';
+            }
+
+            document.getElementById('modalKerjakan').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modalKerjakan').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // ======================== FUNGSI UPLOAD FILE ========================
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (file.size > 5 * 1024 * 1024) {
+                alert('File terlalu besar! Maksimal 5MB.');
+                return;
+            }
+
+            const allowedTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'image/jpeg', 'image/png'];
+            if (!allowedTypes.includes(file.type)) {
+                alert('Format file tidak didukung! Gunakan: PDF, DOC, DOCX, JPG, PNG.');
+                return;
+            }
+
+            uploadedFiles.push({
+                name: file.name,
+                size: (file.size / 1024).toFixed(1) + ' KB',
+                type: file.type,
+                file: file
+            });
+
+            renderFileList();
+            event.target.value = '';
+        }
+
+        function renderFileList() {
+            const container = document.getElementById('fileList');
+            if (uploadedFiles.length === 0) {
+                container.innerHTML = '';
+                return;
+            }
+
+            let html = '';
+            uploadedFiles.forEach((f, index) => {
+                html += `
+                    <div class="file-item">
+                        <span class="file-name">📎 ${f.name}</span>
+                        <span class="file-size">${f.size}</span>
+                        <span class="remove-file" onclick="removeFile(${index})">✕</span>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function removeFile(index) {
+            uploadedFiles.splice(index, 1);
+            renderFileList();
+        }
+
+        // ======================== FUNGSI SUBMIT TUGAS ========================
+        function submitTugas() {
+            const itemId = parseInt(document.getElementById('modalItemId').textContent);
+            const jawaban = document.getElementById('jawabanText').value.trim();
+
+            if (!jawaban && uploadedFiles.length === 0) {
+                alert('❌ Isi jawaban atau upload file terlebih dahulu!');
+                return;
+            }
+
+            const now = new Date();
+            const timestamp = now.toLocaleString('id-ID', { 
+                year: 'numeric', 
+                month: '2-digit', 
+                day: '2-digit', 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+
+            const existingIndex = submissions.findIndex(s => s.itemId === itemId && s.siswa === currentUser.nis);
+            const fileNames = uploadedFiles.map(f => f.name).join(', ');
+
+            const submissionData = {
+                itemId: itemId,
+                siswa: currentUser.nis,
+                namaSiswa: currentUser.nama,
+                jawaban: jawaban || 'Tidak ada jawaban teks.',
+                file: fileNames || null,
+                timestamp: timestamp
+            };
+
+            if (existingIndex !== -1) {
+                submissions[existingIndex] = submissionData;
+                alert('✅ Tugas berhasil diperbarui!');
+            } else {
+                submissions.push(submissionData);
+                alert('✅ Tugas berhasil dikumpulkan!');
+            }
+
+            closeModal();
+            renderCards();
+        }
+
+        // ======================== FUNGSI LIHAT SUBMISSIONS ========================
+        function lihatSubmissions(itemId) {
+            const item = dataLMS.find(d => d.id === itemId);
+            if (!item) return;
+
+            const itemSubmissions = submissions.filter(s => s.itemId === itemId);
+            
+            if (itemSubmissions.length === 0) {
+                alert(`📊 Belum ada siswa yang mengumpulkan ${item.jenis} "${item.judul}".`);
+                return;
+            }
+
+            let message = `📊 SUBMISSIONS: ${item.judul}\n\n`;
+            itemSubmissions.forEach((s, i) => {
+                const namaSiswa = s.namaSiswa || s.siswa;
+                message += `${i+1}. ${namaSiswa} (NIS: ${s.siswa})\n`;
+                message += `   Jawaban: ${s.jawaban.substring(0, 100)}${s.jawaban.length > 100 ? '...' : ''}\n`;
+                if (s.file) message += `   File: ${s.file}\n`;
+                message += `   Dikumpulkan: ${s.timestamp}\n\n`;
+            });
+
+            alert(message);
+        }
+
+        // ======================== INISIALISASI ========================
+        document.addEventListener('DOMContentLoaded', function() {
+            const now = new Date();
+            now.setDate(now.getDate() + 7);
+            document.getElementById('inputDeadline').value = now.toISOString().split('T')[0];
+
+            document.getElementById('modalKerjakan').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeModal();
+                }
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
